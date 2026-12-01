@@ -10,6 +10,7 @@ import './styles/hero.css';
 import './styles/sections.css';
 import './styles/pages.css';
 import './styles/project.css';
+import './styles/social.css';
 import './styles/fx.css';
 
 createRoot(document.getElementById('root')!).render(

@@ -56,3 +56,7 @@ First visit of a browser session landing on `/` opens **Design Dash — the clie
 - Controls: ← → / A D lanes, ↑ / W / Space jump, ↓ / S slide, Esc pause; swipe on touch.
 - Debug: add `?dashdebug=1` to expose `window.__dash` (snapshot / scripted spawns) for tests.
 - **To remove it:** delete `src/game`, `src/styles/dash.css`, the `three` dependency, and the `intro` / `DesignDash` lines in `src/App.tsx` + the Play link in `Nav.tsx`.
+
+## Social media creatives
+
+`src/data/social.ts` lists the creatives (P P Savani University posters + three Behance projects); images live in `public/images/social/`. Add a piece by adding an entry there — the section (`src/components/SocialCreatives.tsx`) lays it out automatically.

@@ -67,17 +67,21 @@ function SectionView({ s, n, open }: { s: Section; n: number; open: Open }) {
   );
 }
 
+/** Previous / next project cards. Only real neighbours are shown (no wrap-around, never the same project twice); with none, nothing renders. */
 function Neighbours({ p }: { p: Project }) {
   const list = orderedProjects();
-  if (list.length < 2) return null;
   const i = list.findIndex((x) => x.slug === p.slug);
-  const prev = list[(i - 1 + list.length) % list.length];
-  const next = list[(i + 1) % list.length];
+  const cards = [
+    { q: list[i - 1], dir: 'Previous' as const },
+    { q: list[i + 1], dir: 'Next' as const },
+  ].filter((c): c is { q: Project; dir: 'Previous' | 'Next' } => !!c.q && c.q.slug !== p.slug)
+    .filter((c, k, a) => a.findIndex((o) => o.q.slug === c.q.slug) === k);
+  if (i < 0 || !cards.length) return null;
   return (
-    <nav className="pj-next" aria-label="More projects">
-      {[{ q: prev, dir: 'Previous' }, { q: next, dir: 'Next' }].map(({ q, dir }) => (
-        <Link key={dir} to={`/work/${q.slug}`} className="pj-next-card" style={{ '--nbg': q.palette[0], '--nfg': q.palette[1] } as CSSProperties}>
-          <Img src={q.cover.src} alt="" className="pj-next-img" width={q.cover.w} height={q.cover.h} />
+    <nav className={`pj-next ${cards.length === 1 ? 'single' : ''}`} aria-label="More projects">
+      {cards.map(({ q, dir }) => (
+        <Link key={q.slug} to={`/work/${q.slug}`} className={`pj-next-card ${dir === 'Next' ? 'is-next' : ''}`} style={{ '--nbg': q.palette[0], '--nfg': q.palette[1], '--ar': `${q.cover.w} / ${q.cover.h}` } as CSSProperties}>
+          <span className="pj-next-art"><Img src={q.cover.src} alt="" className="pj-next-img" width={q.cover.w} height={q.cover.h} /></span>
           <span className="pj-next-copy"><small>{dir === 'Previous' && <ArrowLeft />} {dir} project {dir === 'Next' && <ArrowRight />}</small><b>{q.title}</b><i>{q.category}</i></span>
         </Link>
       ))}

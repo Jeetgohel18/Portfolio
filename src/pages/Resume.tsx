@@ -44,7 +44,6 @@ export default function Resume() {
             <ul className="tag-list">{tools.map((t) => <li key={t.name}>{t.name}</li>)}</ul>
           </Reveal>
         </div>
-        <p className="form-note res-note">The PDF lives at <code>public/{personal.resumePath}</code> — replace that file to update the download.</p>
       </div>
     </main>
   );

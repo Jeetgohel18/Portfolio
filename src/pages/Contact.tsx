@@ -122,7 +122,6 @@ export default function Contact() {
               <div className="env-front" />
             </div>
             <Magnetic><button ref={openBtn} className="btn-solid env-open" onClick={() => toggleEnvelope(!open)} aria-expanded={open} aria-controls="contact-form">{open ? 'Close envelope' : 'Open the envelope'}</button></Magnetic>
-            {!ENDPOINT && <p className="form-note">No email service is configured, so this form opens your email app (mailto). See README to connect one.</p>}
           </div>
 
           <aside className="contact-side">
@@ -134,9 +133,7 @@ export default function Contact() {
             <ul className="contact-links">
               <li><a href={personal.linkedin} target="_blank" rel="noreferrer">LinkedIn <Arrow /></a></li>
               <li><a href={personal.behance} target="_blank" rel="noreferrer">Behance <Arrow /></a></li>
-              <li>{personal.whatsapp
-                ? <a href={personal.whatsapp} target="_blank" rel="noreferrer"><MessageCircle /> WhatsApp <Arrow /></a>
-                : <span className="disabled" aria-disabled="true"><MessageCircle /> WhatsApp — coming soon</span>}</li>
+              {personal.whatsapp && <li><a href={personal.whatsapp} target="_blank" rel="noreferrer"><MessageCircle /> WhatsApp <Arrow /></a></li>}
             </ul>
             <p className="form-note">{personal.location}</p>
           </aside>

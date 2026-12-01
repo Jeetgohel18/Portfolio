@@ -46,7 +46,7 @@ function BlockView({ b, open }: { b: Block; open: Open }) {
     case 'keywords': return <Reveal className="pj-block pj-keys" as="ul">{b.words.map((w) => <li key={w}>{w}</li>)}</Reveal>;
     case 'palette': return (
       <Reveal className="pj-block pj-palette">
-        <ul>{b.colors.map((c) => <li key={c.hex} style={{ background: c.hex, color: inkOn(c.hex) }}><b>{c.label ?? 'Colour'}</b><code>{c.hex.toUpperCase()}</code></li>)}</ul>
+        <ul>{b.colors.map((c) => <li key={c.hex} style={{ background: c.hex, color: inkOn(c.hex) }}>{c.label !== '' && <b>{c.label ?? 'Colour'}</b>}<code>{c.hex.toUpperCase()}</code></li>)}</ul>
         {b.note && <p className="pj-note">{b.note}</p>}
       </Reveal>
     );

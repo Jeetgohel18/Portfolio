@@ -101,3 +101,4 @@
   .pj-next { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) { .pj-pair { gap: 10px; } .pj-sec.themed { padding: 18px; box-shadow: 4px 6px 0 var(--sf); } .pj-pic { box-shadow: 3px 4px 0 var(--ink); } .pj-meta > div { padding-right: 12px; } .pj-meta > div + div { padding-left: 14px; } }
+.pj-sec.themed .pj-text h3 { color: var(--sf); } .pj-sec.themed .pj-text p { color: color-mix(in srgb, var(--sf) 88%, transparent); }

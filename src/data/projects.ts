@@ -94,7 +94,126 @@ const n3 = {
   hand: img('noah/concept-3-in-hand', 1997, 1123, 'Two hands holding NOĀH coffee bags, one white and one sage green, with illustrated brewing equipment', 'Packaging in use'),
 };
 
+/* ─────────────────────────── RED DOOR CLUB ─────────────────────────── */
+/** All artwork is cropped straight from the supplied branding-kit PDF (original layouts, colours and typography). */
+const rd = {
+  hero: img('red-door-club/logo-on-burgundy', 2000, 1125, 'REDDŌOR CLUB logo in white line-work on a deep burgundy background'),
+  construction: img('red-door-club/logo-construction', 2000, 1125, 'REDDŌOR CLUB logo shown with its construction grid on burgundy', 'Logo representation'),
+  logoSet: img('red-door-club/logo-symbol-wordmark-lintel', 2000, 573, 'The arched door symbol, the REDDŌOR CLUB wordmark and the doorway lintel mark in burgundy'),
+  variants: img('red-door-club/logo-variants', 2000, 521, 'Logo variants: full logo, wordmark and arched door symbol on burgundy and light backgrounds'),
+  type: img('red-door-club/typography', 2000, 698, 'Brand typography: ELVARA for the logo and PP Neue Montreal for headings and titles, with alphabets and numerals'),
+  stickers: img('red-door-club/coasters-and-stickers', 2000, 977, 'Illustrated burgundy coasters and a set of café stickers on a coffee-crema background'),
+  icons: img('red-door-club/illustrations', 2000, 354, 'Hand-drawn café illustrations: a muffin, a croissant, a cup and a slice of cake'),
+  cups: img('red-door-club/cups-and-packaging', 2000, 1125, 'Takeaway cold cup and hot cup in burgundy with the REDDŌOR CLUB logo'),
+  tissue: img('red-door-club/tissue-paper', 2000, 948, 'Food wrapping paper printed with a repeating REDDŌOR logo and arch pattern, shown flat and under a burger'),
+  bag: img('red-door-club/paper-bag', 2000, 771, 'White paper takeaway bag with a burgundy logo label and the message “This bag may be disposable. The memories inside shouldn’t be.”'),
+  tote: img('red-door-club/tote-bag', 2000, 1250, 'Canvas tote bag with the REDDŌOR CLUB logo, an arch graphic and the message “This bag may be disposable.”'),
+  box: img('red-door-club/food-box', 2000, 1271, 'White takeaway food box with burgundy panels, the logo and café illustrations'),
+  staff: img('red-door-club/staff-identity', 2000, 1052, 'Burgundy staff polo shirts with the logo and white aprons with an embossed arch, worn by team members'),
+  cap: img('red-door-club/cap', 2000, 1115, 'White cap with a burgundy peak and the REDDŌOR CLUB logo'),
+  email: img('red-door-club/email-signature', 2000, 781, 'Email signature design for the club manager, in burgundy with contact details and social icons'),
+  billing: img('red-door-club/invoice-and-bill', 2000, 677, 'Invoice on a clipboard and printed bill receipts, both branded REDDŌOR CLUB'),
+  letter: img('red-door-club/letterhead', 2000, 1042, 'Branded letterhead on a wooden surface'),
+  cards: img('red-door-club/intro-and-thank-you-cards', 2000, 1190, 'An arched burgundy and cream brand card with a QR code, and a burgundy “Thank you” card'),
+  feedback: img('red-door-club/feedback-card', 2000, 1146, 'Folded “Give Valuable Feedback” card with five illustrated rating faces from Tasteless to Delicious'),
+};
+
 export const projects: Project[] = [
+  {
+    slug: 'red-door-club',
+    title: 'Red Door Club',
+    discipline: 'brand',
+    category: 'Brand Identity',
+    summary: 'The full visual identity for REDDŌOR CLUB — “Welcome Beyond Ordinary.” An arched-door logo, a burgundy palette, brand typography and the identity applied across cups, packaging, staff wear, stickers, stationery and guest cards.',
+    role: 'Logo design & brand identity',
+    deliverables: ['Logo & variants', 'Colour palette', 'Typography', 'Cups & packaging', 'Staff identity', 'Stickers & coasters', 'Brand stationery', 'Guest cards'],
+    cover: rd.hero,
+    palette: ['#490305', '#fff8f8', '#f5f5f5'],
+    accent: 'brand',
+    featured: 4,
+    sections: [
+      {
+        id: 'identity', title: 'Brand identity',
+        theme: { bg: '#490305', fg: '#fff8f8', accent: '#f5f5f5' },
+        blocks: [
+          { kind: 'text', title: 'REDDŌOR CLUB', body: [
+            'REDDŌOR CLUB is more than a destination – it is an experience.',
+            'Inspired by the elegance of exclusive clubs and the warmth of a welcoming café, the brand creates a space where people connect, unwind, and create memorable moments.',
+            'Welcome Beyond Ordinary. REDDŌOR CLUB invites guests to step into a world of refined experiences.',
+          ] },
+        ],
+      },
+      {
+        id: 'logo', title: 'Logo design & variations',
+        blocks: [
+          { kind: 'image', img: rd.construction, width: 'full' },
+          { kind: 'text', body: [
+            'The arched door icon is the core brand symbol of RedDoor Club.',
+            'A symbolic doorway lintel representing elevation, exclusivity, and refined experiences.',
+          ] },
+          { kind: 'image', img: rd.logoSet, width: 'wide' },
+          { kind: 'image', img: rd.variants, width: 'wide' },
+        ],
+      },
+      {
+        id: 'colour', title: 'Colour palette',
+        blocks: [{ kind: 'palette', colors: [{ hex: '#070707', label: '' }, { hex: '#490305', label: '' }, { hex: '#fff8f8', label: '' }, { hex: '#f5f5f5', label: '' }] }],
+      },
+      {
+        id: 'typography', title: 'Typography',
+        blocks: [
+          { kind: 'image', img: rd.type, width: 'wide' },
+          { kind: 'text', body: ['Logo typeface — ELVARA.', 'Headings & titles — PP Neue Montreal.'] },
+        ],
+      },
+      {
+        id: 'graphics', title: 'Stickers, coasters & illustrations',
+        blocks: [
+          { kind: 'image', img: rd.stickers, width: 'full' },
+          { kind: 'image', img: rd.icons, width: 'wide' },
+        ],
+      },
+      {
+        id: 'packaging', title: 'Cups & packaging',
+        lead: 'The identity extends across takeaway cups, coffee packaging and in-store experiences.',
+        blocks: [
+          { kind: 'image', img: rd.cups, width: 'full' },
+          { kind: 'image', img: rd.tissue, width: 'wide' },
+          { kind: 'image', img: rd.bag, width: 'wide' },
+          { kind: 'image', img: rd.tote, width: 'full' },
+          { kind: 'image', img: rd.box, width: 'wide' },
+        ],
+      },
+      {
+        id: 'staff', title: 'Staff identity & cap',
+        lead: 'Uniforms that embody professionalism and hospitality, and a wearable extension of the café’s identity.',
+        blocks: [
+          { kind: 'image', img: rd.staff, width: 'full' },
+          { kind: 'image', img: rd.cap, width: 'wide' },
+        ],
+      },
+      {
+        id: 'stationery', title: 'Brand stationery',
+        blocks: [
+          { kind: 'image', img: rd.email, width: 'wide' },
+          { kind: 'image', img: rd.billing, width: 'wide' },
+          { kind: 'text', body: [
+            'Invoice — a refined invoice design that reflects the café’s professionalism in every transaction.',
+            'Bill format — thoughtfully crafted bills that turn every payment into a seamless brand experience.',
+            'Letterhead — elegant letterheads designed to carry the café’s identity with clarity and distinction.',
+          ] },
+          { kind: 'image', img: rd.letter, width: 'full' },
+        ],
+      },
+      {
+        id: 'cards', title: 'Guest cards',
+        blocks: [
+          { kind: 'image', img: rd.cards, width: 'wide' },
+          { kind: 'image', img: rd.feedback, width: 'wide' },
+        ],
+      },
+    ],
+  },
   {
     slug: 'lummi',
     title: 'Lummi',

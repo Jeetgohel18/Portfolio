@@ -1,0 +1,43 @@
+/* ===== Social media creatives ===== */
+.social { background: var(--paper); }
+.soc-label { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-bottom: 14px; margin-bottom: clamp(20px, 3vw, 36px); border-bottom: 1.5px solid var(--ink); }
+.soc-label b { font: 700 clamp(22px, 2.6vw, 34px)/1 var(--font-display); font-stretch: 80%; letter-spacing: -.02em; text-transform: uppercase; }
+.soc-label span { font: 600 12px/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+.soc-label-bh { margin-top: clamp(64px, 9vw, 130px); }
+
+/* staggered editorial columns of posters (original aspect ratios, never cropped) */
+.soc-cols { display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: clamp(12px, 1.8vw, 26px); align-items: start; }
+.soc-col { display: grid; gap: clamp(12px, 1.8vw, 26px); padding-top: var(--off, 0); }
+.soc-tile { position: relative; display: block; width: 100%; border-radius: var(--r-sm); overflow: hidden; background: var(--paper-2); box-shadow: 0 18px 30px -22px rgba(31, 26, 23, .55); transition: transform .6s var(--spring), box-shadow .5s var(--ease); isolation: isolate; }
+.soc-tile img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease), filter .5s; }
+.soc-tile::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(31, 26, 23, .1); pointer-events: none; }
+.soc-tile:hover, .soc-tile:focus-visible { transform: translateY(-8px) rotate(-.6deg); box-shadow: 0 34px 44px -24px rgba(31, 26, 23, .6); }
+.soc-col:nth-child(even) .soc-tile:hover { transform: translateY(-8px) rotate(.6deg); }
+.soc-tile:hover img { transform: scale(1.035); }
+
+/* Behance projects: title + link, and a scrollable strip of the project's own artwork */
+.bh-list { display: grid; gap: clamp(40px, 6vw, 80px); }
+.bh-row { display: grid; gap: clamp(16px, 2.4vw, 28px); }
+.bh-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: 'no title link' 'no tags link'; align-items: center; column-gap: clamp(14px, 2vw, 28px); row-gap: 10px; }
+.bh-no { grid-area: no; font: 600 13px/1 var(--font-body); letter-spacing: .12em; color: var(--ink-3); align-self: start; padding-top: 10px; }
+.bh-head h3 { grid-area: title; margin: 0; font-size: clamp(30px, 4.6vw, 68px); line-height: .92; text-transform: uppercase; letter-spacing: -.03em; }
+.bh-tags { grid-area: tags; display: flex; flex-wrap: wrap; gap: 6px; list-style: none; margin: 0; padding: 0; }
+.bh-tags li { font: 600 11px/1 var(--font-body); letter-spacing: .1em; text-transform: uppercase; padding: 7px 10px; border: 1px solid var(--line); border-radius: var(--r-pill); color: var(--ink-2); }
+.bh-link { grid-area: link; white-space: nowrap; }
+.bh-link svg { width: 18px; height: 18px; }
+.bh-strip { display: flex; gap: clamp(10px, 1.4vw, 18px); list-style: none; margin: 0; padding: 4px 2px 18px; overflow-x: auto; scroll-snap-type: x proximity; overscroll-behavior-x: contain; scrollbar-width: thin; }
+.bh-strip li { flex: none; scroll-snap-align: start; }
+.bh-tile { display: block; height: clamp(300px, 36vw, 480px); border-radius: var(--r-sm); overflow: hidden; background: var(--paper-2); box-shadow: 0 16px 26px -20px rgba(31, 26, 23, .55); transition: transform .6s var(--spring), box-shadow .5s; position: relative; }
+.bh-tile img { display: block; height: 100%; width: auto; max-width: none; aspect-ratio: inherit; object-fit: cover; transition: transform .9s var(--ease); }
+.bh-tile::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px rgba(31, 26, 23, .1); pointer-events: none; }
+.bh-tile:hover, .bh-tile:focus-visible { transform: translateY(-6px); box-shadow: 0 30px 40px -22px rgba(31, 26, 23, .6); }
+.bh-tile:hover img { transform: scale(1.03); }
+
+@media (max-width: 760px) {
+  .bh-head { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'title' 'tags' 'link'; }
+  .bh-no { display: none; }
+  .bh-link { justify-self: start; }
+  .bh-tile { height: clamp(260px, 62vw, 340px); }
+  .soc-col { padding-top: calc(var(--off, 0) * .6); }
+}
+@media (prefers-reduced-motion: reduce) { .soc-tile, .bh-tile, .soc-tile img, .bh-tile img { transition: none; } .soc-tile:hover, .bh-tile:hover { transform: none; } }

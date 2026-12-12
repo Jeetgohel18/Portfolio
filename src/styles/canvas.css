@@ -1,0 +1,39 @@
+/* ===== The Creative Canvas — a draggable exhibition of all creative work ===== */
+.canvas-sec { background: var(--paper); padding-bottom: clamp(48px, 7vw, 96px); }
+.cv-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 380px); align-items: end; gap: 12px clamp(20px, 4vw, 64px); margin-bottom: clamp(20px, 3vw, 36px) !important; }
+.cv-head .sec-title h2, .cv-head h2 { font-size: clamp(40px, 5.6vw, 88px) !important; line-height: .9; }
+.cv-head .sec-note { margin: 0 0 8px; }
+@media (max-width: 760px) { .cv-head { grid-template-columns: minmax(0, 1fr); } }
+.cv-skip { position: absolute; left: -9999px; top: 0; background: var(--ink); color: var(--paper); padding: 10px 16px; border-radius: 999px; font: 600 13px var(--font-body); z-index: 20; }
+.cv-skip:focus { left: var(--gut); top: 8px; }
+.cv-view { position: relative; height: clamp(560px, 82svh, 860px); overflow: hidden; overflow: clip; background: var(--cobalt); border-block: 2px solid var(--ink); cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; touch-action: auto; contain: layout paint; }
+.cv-view.is-explore { touch-action: none; }
+.cv-view.is-grabbing, .cv-view.is-grabbing * { cursor: grabbing !important; }
+.cv-view:focus-visible { outline: 3px solid var(--butter); outline-offset: -8px; }
+.cv-world { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; backface-visibility: hidden; }
+.cv-card { position: absolute; display: block; padding: 10px; border: 2px solid var(--ink); border-radius: 18px; background: var(--fr, #ffd75e); color: var(--ink); text-align: left; cursor: inherit; box-shadow: 6px 8px 0 var(--ink); transform: rotate(var(--rot, 0deg)); transition: transform .5s var(--spring), box-shadow .35s var(--ease); -webkit-user-drag: none; }
+.cv-card:hover, .cv-card:focus-visible { transform: rotate(0deg) translateY(-8px) scale(1.035); box-shadow: 10px 15px 0 var(--ink); z-index: 6; }
+.cv-card:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+.cv-art { display: block; height: var(--ah); position: relative; border-radius: 10px; overflow: hidden; background: rgba(31, 26, 23, .08); box-shadow: inset 0 0 0 1px rgba(31, 26, 23, .14); }
+.cv-art img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; -webkit-user-drag: none; }
+.cv-cap { position: relative; display: grid; align-content: start; gap: 3px; height: 58px; padding: 13px 22px 0 4px; overflow: hidden; }
+.cv-cap b { font: 700 16px/1 var(--font-display); font-stretch: 78%; letter-spacing: -.01em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cv-cap i { font: 600 10.5px/1 var(--font-body); font-style: normal; letter-spacing: .12em; text-transform: uppercase; opacity: .7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cv-go { position: absolute; right: 2px; top: 11px; width: 20px; height: 20px; }
+
+.cv-hint { position: absolute; left: clamp(16px, 3vw, 36px); bottom: clamp(18px, 3vw, 34px); margin: 0; padding: 11px 16px; background: var(--coral); color: var(--ink); border: 2px solid var(--ink); border-radius: 8px; box-shadow: 4px 5px 0 var(--ink); font: 700 12.5px/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; transform: rotate(-3deg); pointer-events: none; animation: cv-bob 3.2s ease-in-out infinite; z-index: 8; }
+@keyframes cv-bob { 50% { transform: rotate(-3deg) translateY(-5px); } }
+.cv-pill { position: absolute; z-index: 9; left: 50%; display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: 999px; background: var(--ink); color: var(--paper); border: 2px solid var(--paper); font: 600 14px var(--font-body); transform: translateX(-50%); box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .6); white-space: nowrap; }
+.cv-start { bottom: 22px; } .cv-done { top: 14px; }
+.cv-joy { position: absolute; z-index: 9; right: clamp(14px, 2.4vw, 30px); bottom: clamp(14px, 2.4vw, 30px); width: 112px; height: 112px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); box-shadow: 4px 5px 0 var(--ink); }
+.cv-joy button { position: absolute; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; transition: background .2s, transform .25s var(--spring); }
+.cv-joy button:hover { background: var(--butter); transform: scale(1.12); } .cv-joy button:focus-visible { outline: 2px solid var(--accent); }
+.cv-joy .u { left: 39px; top: 6px; } .cv-joy .d { left: 39px; bottom: 6px; } .cv-joy .l { left: 6px; top: 39px; } .cv-joy .r { right: 6px; top: 39px; }
+.cv-joy .c { left: 39px; top: 39px; background: var(--coral); border: 2px solid var(--ink); } .cv-joy .c:hover { background: var(--ink); color: var(--coral); }
+
+@media (max-width: 700px) {
+  .cv-view { height: clamp(480px, 74svh, 680px); }
+  .cv-joy { transform: scale(.82); transform-origin: right bottom; right: 10px; bottom: 10px; }
+  .cv-hint { font-size: 11px; padding: 9px 12px; left: 12px; bottom: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .cv-hint { animation: none; } .cv-card, .cv-joy button { transition: none; } .cv-card:hover { transform: none; } }

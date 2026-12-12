@@ -50,7 +50,7 @@ function interleave(): CanvasItem[] {
   const seq: CanvasItem[] = [];
   const n = Math.max(social.length, brand.length, more.length);
   for (let i = 0; i < n; i++) for (const g of [social, brand, more]) if (g[i]) seq.push(g[i]);
-  [[0, rdcItem], [5, leads[0]], [14, leads[1]], [23, leads[2]]].forEach(([at, it]) => seq.splice(at as number, 0, it as CanvasItem));
+  [[0, rdcItem], [5, leads[0]], [15, leads[1]], [26, leads[2]]].forEach(([at, it]) => seq.splice(at as number, 0, it as CanvasItem));
   return seq;
 }
 export const canvasItems: CanvasItem[] = interleave();

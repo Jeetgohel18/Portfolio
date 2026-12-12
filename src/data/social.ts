@@ -31,6 +31,11 @@ export const behanceProjects: BehanceProject[] = [
     bh('sports', 2, 1400, 1750, 'Sports poster — India vs England, Battle of Titans'),
     bh('sports', 3, 1400, 1750, 'Sports poster — Jasprit Bumrah, “GOAT”'),
     bh('sports', 4, 1400, 1750, 'Sports poster — LeBron James, Lakers'),
+    bh('sports', 5, 1080, 1350, 'Sports poster — Virat Kohli, “King”'),
+    bh('sports', 6, 1080, 1350, 'Sports poster — Lionel Messi, Argentina, number 10'),
+    bh('sports', 7, 1080, 1350, 'Sports poster — Rohit Sharma, number 45'),
+    bh('sports', 8, 1080, 1350, 'Sports poster — Jude Bellingham, Real Madrid'),
+    bh('sports', 9, 1080, 1350, 'Sports poster — Virat Kohli, “Run-Machine”'),
   ] },
   { id: 'movie', title: 'Movie Posters', url: 'https://www.behance.net/gallery/227646411/MOVIE_POSTERS', fields: ['Graphic Design', 'UI/UX', 'Branding'], images: [
     bh('movie', 1, 1400, 1741, 'Movie poster — Broken'),

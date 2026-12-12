@@ -170,3 +170,11 @@ a:hover > .arr .a2, button:hover > .arr .a2, .arr-host:hover .arr .a2 { transfor
 .proto-start, .cs-proto.empty { --icon: 22px; }
 .btn-solid .lucide, .btn-line .lucide { margin-top: -1px; }
 .nav-toggle { --icon: 22px; }
+
+/* ===== Footer name: staggered rise, light sweep, springy hover ===== */
+.fw { display: flex; flex-wrap: nowrap; white-space: nowrap; overflow: hidden; padding-top: .08em; }
+.fw-c { display: inline-block; transform: translateY(105%) rotate(6deg); opacity: 0; transition: transform 1s var(--spring), opacity .6s, color .35s, text-shadow .35s; transition-delay: calc(var(--i) * 55ms), calc(var(--i) * 55ms), 0s, 0s; cursor: default; }
+.fw.in .fw-c { transform: none; opacity: 1; animation: fw-sweep 5.5s ease-in-out calc(1.4s + var(--i) * 90ms) infinite; }
+.fw.in .fw-c:hover { transform: translateY(-.1em) rotate(-5deg) scale(1.06); color: var(--butter); transition-delay: 0s; animation: none; }
+@keyframes fw-sweep { 0%, 14%, 100% { color: rgba(246, 240, 228, .07); text-shadow: none; } 7% { color: rgba(255, 200, 90, .55); text-shadow: 0 0 .3em rgba(255, 170, 60, .35); } }
+@media (prefers-reduced-motion: reduce) { .fw-c { transform: none; opacity: 1; transition: none; } .fw.in .fw-c { animation: none; } }

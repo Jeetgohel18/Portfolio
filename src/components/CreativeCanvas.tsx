@@ -15,10 +15,10 @@ const MARGIN = 90;
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
 const Card = memo(function Card({ it, p, i, onOpen }: { it: CanvasItem; p: ReturnType<typeof layoutCanvas>['cards'][number]; i: number; onOpen: (it: CanvasItem) => void }) {
-  const style = { left: p.x, top: p.y, width: p.w, '--rot': `${p.rot}deg`, '--fr': FRAMES[i % FRAMES.length], zIndex: it.size === 'l' ? 2 : 1 } as CSSProperties;
+  const style = { left: p.x, top: p.y, width: p.w, '--rot': `${p.rot}deg`, '--fr': FRAMES[i % FRAMES.length], '--ah': `${Math.round(p.imgH)}px` } as CSSProperties;
   const inner = (
     <>
-      <span className="cv-art" style={{ aspectRatio: `${it.w} / ${it.h}` }}>
+      <span className="cv-art">
         <img src={asset(it.thumb)} alt={it.alt} width={Math.round(p.imgW)} height={Math.round(p.imgH)} loading="lazy" decoding="async" draggable={false} />
       </span>
       <span className="cv-cap"><b>{it.title}</b><i>{it.category}</i>{it.link && !it.lightbox && <ArrowUpRight className="cv-go" aria-hidden="true" />}</span>

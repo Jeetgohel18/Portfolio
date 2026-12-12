@@ -8,6 +8,10 @@
  *                       If unset, Resend's shared test sender (onboarding@resend.dev) is used; Resend only delivers that to the
  *                       email address of the Resend account itself.
  *   CONTACT_TO_EMAIL    optional — recipient (default goheljeet563@gmail.com)
+ *   GOOGLE_SHEET_WEBHOOK_URL    optional — URL of the Google Apps Script web app that appends each message to a Google Sheet
+ *                               (see docs/google-sheet-setup.md). Never exposed to the browser.
+ *   GOOGLE_SHEET_SECRET optional — shared secret that the Apps Script checks before writing a row
+ * At least one of RESEND_API_KEY / GOOGLE_SHEET_WEBHOOK_URL must be set. The form reports success only if a destination really accepted the message.
  */
 type Req = { method?: string; headers: Record<string, string | string[] | undefined>; body?: unknown; socket?: { remoteAddress?: string } };
 type Res = { status(code: number): Res; json(body: unknown): void; setHeader(name: string, value: string): void };
@@ -58,8 +62,8 @@ export default async function handler(req: Req, res: Res) {
   const ip = (header(req, 'x-forwarded-for') ?? '').split(',')[0].trim() || req.socket?.remoteAddress || 'unknown';
   if (limited(ip)) return res.status(429).json({ ok: false, error: 'Too many messages in a short time. Please try again a little later.' });
 
-  const apiKey = env.RESEND_API_KEY;
-  if (!apiKey) { console.error('contact: RESEND_API_KEY is not configured'); return res.status(503).json({ ok: false, error: 'The contact form is not available right now. Please email me directly.' }); }
+  const apiKey = env.RESEND_API_KEY, sheetUrl = (env.GOOGLE_SHEET_WEBHOOK_URL || '').trim();
+  if (!apiKey && !sheetUrl) { console.error('contact: neither RESEND_API_KEY nor GOOGLE_SHEET_WEBHOOK_URL is configured'); return res.status(503).json({ ok: false, error: 'The contact form is not available right now. Please email me directly.' }); }
   const to = (env.CONTACT_TO_EMAIL || DEFAULT_TO).trim(), from = (env.CONTACT_FROM_EMAIL || TEST_FROM).trim();
 
   const subject = `New portfolio message from ${name}`.slice(0, 140);
@@ -69,18 +73,40 @@ export default async function handler(req: Req, res: Res) {
 <p style="margin:0 0 18px;color:#5d544a;font-size:13px">sent a message through your portfolio contact form — just hit reply.</p>
 <div style="white-space:pre-wrap;border-left:3px solid #ff6a4a;padding:4px 0 4px 14px">${esc(message)}</div></div>`;
 
-  const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 10000);
-  try {
-    const r = await fetch('https://api.resend.com/emails', {
-      method: 'POST', signal: ctl.signal,
-      headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from, to: [to], reply_to: email, subject, text, html }),
-    });
-    const data = (await r.json().catch(() => ({}))) as { id?: string; message?: string; name?: string };
-    if (!r.ok || !data.id) { console.error('contact: Resend rejected the message', r.status, data.name ?? '', data.message ?? ''); return res.status(502).json({ ok: false, error: 'The message could not be delivered. Please try again, or email me directly.' }); }
-    return res.status(200).json({ ok: true, id: data.id });
-  } catch (e) {
-    console.error('contact: send failed', e instanceof Error ? e.name : 'error');
-    return res.status(502).json({ ok: false, error: 'The message could not be delivered. Please try again, or email me directly.' });
-  } finally { clearTimeout(timer); }
+  async function sendEmail(): Promise<boolean> {
+    if (!apiKey) return false;
+    const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 10000);
+    try {
+      const r = await fetch('https://api.resend.com/emails', {
+        method: 'POST', signal: ctl.signal,
+        headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ from, to: [to], reply_to: email, subject, text, html }),
+      });
+      const data = (await r.json().catch(() => ({}))) as { id?: string; message?: string; name?: string };
+      if (!r.ok || !data.id) { console.error('contact: Resend rejected the message', r.status, data.name ?? '', data.message ?? ''); return false; }
+      return true;
+    } catch (e) { console.error('contact: email failed', e instanceof Error ? e.name : 'error'); return false; }
+    finally { clearTimeout(timer); }
+  }
+
+  /** Append a row to the Google Sheet through the Apps Script web app (it answers {"ok":true} only after appendRow succeeds). */
+  async function saveToSheet(): Promise<boolean> {
+    if (!sheetUrl) return false;
+    const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), 10000);
+    try {
+      const r = await fetch(sheetUrl, {
+        method: 'POST', signal: ctl.signal, redirect: 'follow',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ secret: env.GOOGLE_SHEET_SECRET || '', name, email, message, ip, userAgent: (header(req, 'user-agent') ?? '').slice(0, 200) }),
+      });
+      const data = (await r.json().catch(() => ({}))) as { ok?: boolean; error?: string };
+      if (!r.ok || data.ok !== true) { console.error('contact: sheet rejected the row', r.status, data.error ?? ''); return false; }
+      return true;
+    } catch (e) { console.error('contact: sheet failed', e instanceof Error ? e.name : 'error'); return false; }
+    finally { clearTimeout(timer); }
+  }
+
+  const [mailed, saved] = await Promise.all([sendEmail(), saveToSheet()]);
+  if (mailed || saved) return res.status(200).json({ ok: true, emailed: mailed, saved });
+  return res.status(502).json({ ok: false, error: 'The message could not be delivered. Please try again, or email me directly.' });
 }

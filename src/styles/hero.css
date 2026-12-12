@@ -1,5 +1,5 @@
 /* ===== Hero: interactive sky ===== */
-.sky { position: relative; height: 100svh; min-height: 640px; overflow: hidden; color: var(--hero-ink); --hero-ink: var(--ink); --trunk: #5b4636; }
+.sky { position: relative; height: 100vh; height: 100svh; min-height: 600px; overflow: hidden; color: var(--hero-ink); --hero-ink: var(--ink); --trunk: #5b4636; }
 .sky.is-dark { --hero-ink: var(--paper); }
 .sky-stage { position: absolute; inset: 0; touch-action: pan-y; contain: layout paint; }
 .sky-bg { position: absolute; inset: 0; background: linear-gradient(to bottom, var(--sky-top) 0%, var(--sky-mid) 55%, var(--sky-bot) 85%); }
@@ -71,7 +71,7 @@
 .sky-copy { position: absolute; inset: auto 0 calc(clamp(24px, 4vw, 56px) + clamp(96px, 15vh, 160px)) 0; margin: 0 auto; z-index: 4; pointer-events: none; display: grid; gap: var(--s4); justify-items: start; }
 .sky-copy .eyebrow { color: inherit; opacity: .85; }
 .sky-copy .eyebrow::before { background: var(--coral); }
-.sky-title { font-size: clamp(100px, 19.5vw, 286px); line-height: .8; color: inherit; font-weight: 800; letter-spacing: -.05em; pointer-events: none; width: fit-content; max-width: 100%; }
+.sky-title { font-size: clamp(80px, min(15vw, 31vh), 224px); line-height: .8; color: inherit; font-weight: 800; letter-spacing: -.05em; pointer-events: none; width: fit-content; max-width: 100%; }
 .sky-title .line { display: block; }
 .sky-title .ch { pointer-events: auto; }  /* only glyph boxes react, so the sun behind the title stays grabbable */
 .sky-title .l1 { font-size: .4em; font-weight: 330; font-stretch: 100%; letter-spacing: -.045em; line-height: 1; margin: 0 0 .04em .02em; }
@@ -106,7 +106,7 @@
   .sky-controls { bottom: calc(clamp(24px, 4vw, 56px) + 8px); align-items: flex-end; }
   .sky-dock { flex-wrap: wrap; border-radius: var(--r-md); max-width: calc(100% - 64px); row-gap: 2px; }
   .sky-readout { width: 100%; padding: 0 12px; height: 36px; }
-  .sky-title { font-size: clamp(104px, 31vw, 150px); }
+  .sky-title { font-size: clamp(84px, min(24vw, 24vh), 120px); }
   .sky-copy { bottom: 196px; gap: 14px; }
   .sky-lede { max-width: 300px; }
   .badge { width: .5em; height: .5em; top: -.04em; }

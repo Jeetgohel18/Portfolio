@@ -9,14 +9,16 @@ import { burst } from '../components/fx/burst';
 import { personal } from '../data/personal';
 import { useDocTitle } from '../hooks/useDocTitle';
 
-type Status = 'idle' | 'sending' | 'sent' | 'mailto' | 'error';
-const ENDPOINT = (import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined)?.trim();
+type Status = 'idle' | 'sending' | 'sent' | 'error';
+const ENDPOINT = '/api/contact';
 const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export default function Contact() {
   useDocTitle('Contact');
   const [open, setOpen] = useState(false);
   const [v, setV] = useState({ name: '', email: '', message: '' });
+  const [hp, setHp] = useState('');                    // honeypot — real visitors never see or fill it
+  const [errMsg, setErrMsg] = useState('');
   const [err, setErr] = useState<Partial<typeof v>>({});
   const [status, setStatus] = useState<Status>('idle');
   const [copied, setCopied] = useState<'ok' | 'fail' | null>(null);
@@ -50,17 +52,20 @@ export default function Contact() {
     setErr(e);
     const firstBad = (['name', 'email', 'message'] as const).find((k) => e[k]);
     if (firstBad) { document.getElementById(`f-${firstBad}`)?.focus(); return; }
-    if (ENDPOINT) {
-      setStatus('sending');
-      try {
-        const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(v) });
-        if (!r.ok) throw new Error(String(r.status));
-        setStatus('sent'); setV({ name: '', email: '', message: '' });
-      } catch { setStatus('error'); }
-    } else {
-      const body = `${v.message.trim()}\n\n— ${v.name.trim()} (${v.email.trim()})`;
-      window.location.href = `mailto:${personal.email}?subject=${encodeURIComponent(`Portfolio enquiry from ${v.name.trim()}`)}&body=${encodeURIComponent(body)}`;
-      setStatus('mailto');
+    if (status === 'sending') return;                  // never send twice while a request is in flight
+    setStatus('sending'); setErrMsg('');
+    try {
+      const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ name: v.name.trim(), email: v.email.trim(), message: v.message.trim(), website: hp }) });
+      const data = (await r.json().catch(() => ({}))) as { ok?: boolean; error?: string; errors?: Partial<typeof v> };
+      if (!r.ok || !data.ok) {
+        if (data.errors) setErr(data.errors);
+        setErrMsg(data.error || 'Something went wrong and the message was not sent.');
+        setStatus('error'); return;
+      }
+      setStatus('sent'); setV({ name: '', email: '', message: '' }); setErr({});
+    } catch {
+      setErrMsg('I couldn’t reach the server, so the message was not sent. Please check your connection and try again.');
+      setStatus('error');
     }
   };
 
@@ -99,23 +104,24 @@ export default function Contact() {
               <div className="paper" {...(!open ? { inert: true } : {})}>
                 <form id="contact-form" onSubmit={submit} noValidate aria-label="Contact form">
                   <p className="paper-date">Dear Jeet,</p>
+                  <div className="hp-field" aria-hidden="true"><label>Leave this field empty<input tabIndex={-1} autoComplete="off" value={hp} onChange={(e) => setHp(e.target.value)} name="website" /></label></div>
                   <label className={err.name ? 'bad' : ''}>Your name
-                    <input id="f-name" value={v.name} onChange={set('name')} autoComplete="name" aria-required="true" disabled={!open} aria-invalid={!!err.name} aria-describedby="e-name" />
+                    <input id="f-name" value={v.name} onChange={set('name')} autoComplete="name" aria-required="true" disabled={!open} aria-invalid={!!err.name} aria-describedby="e-name" maxLength={100} />
                     <small id="e-name" role="alert" aria-live="assertive">{err.name}</small></label>
                   <label className={err.email ? 'bad' : ''}>Your email
                     <input id="f-email" type="email" inputMode="email" value={v.email} onChange={set('email')} autoComplete="email" aria-required="true" disabled={!open} aria-invalid={!!err.email} aria-describedby="e-email" />
                     <small id="e-email" role="alert">{err.email}</small></label>
                   <label className={err.message ? 'bad' : ''}>Message
-                    <textarea id="f-message" rows={5} aria-required="true" value={v.message} onChange={set('message')} disabled={!open} aria-invalid={!!err.message} aria-describedby="e-msg" />
+                    <textarea id="f-message" rows={5} aria-required="true" value={v.message} onChange={set('message')} disabled={!open} aria-invalid={!!err.message} aria-describedby="e-msg" maxLength={5000} />
                     <small id="e-msg" role="alert">{err.message}</small></label>
                   <div className="paper-foot">
-                    <button className="btn-solid" type="submit" disabled={!open || status === 'sending'}>{status === 'sending' ? 'Sending…' : ENDPOINT ? 'Send letter' : 'Open in email app'}</button>
+                    <button className="btn-solid" type="submit" disabled={!open || status === 'sending'}>{status === 'sending' ? 'Sending…' : 'Send letter'}</button>
                     <span className="paper-sign">— {v.name.trim() || 'You'}</span>
                   </div>
                   <div className={`form-status ${status}`} role="status" aria-live="polite">
                     {status === 'sent' && <><Check /> Thanks — your message was sent. I'll reply by email.</>}
-                    {status === 'mailto' && <>Your email app should have opened with the message prefilled. It is <strong>not sent</strong> until you press send there. Nothing opened? Email <a href={`mailto:${personal.email}`}>{personal.email}</a>.</>}
-                    {status === 'error' && <>Something went wrong and the message was not sent. Please email <a href={`mailto:${personal.email}`}>{personal.email}</a> directly.</>}
+                    {status === 'sending' && <>Sending your message…</>}
+                    {status === 'error' && <>{errMsg} You can also email <a href={`mailto:${personal.email}`}>{personal.email}</a> directly.</>}
                   </div>
                 </form>
               </div>

@@ -1,8 +1,7 @@
 import { SkyHero } from '../components/SkyHero';
 import { Intro } from '../components/Intro';
 import { SelectedWork } from '../components/SelectedWork';
-import { GalleryShowcase } from '../components/GalleryShowcase';
-import { SocialCreatives } from '../components/SocialCreatives';
+import { CreativeCanvas } from '../components/CreativeCanvas';
 import { DeskTeasers } from '../components/DeskTeasers';
 import { useDocTitle } from '../hooks/useDocTitle';
 
@@ -13,8 +12,7 @@ export default function Home({ ready, onTone }: { ready: boolean; onTone: (dark:
       <SkyHero ready={ready} onTone={onTone} />
       <Intro />
       <SelectedWork />
-      <GalleryShowcase />
-      <SocialCreatives />
+      <CreativeCanvas />
       <DeskTeasers />
     </main>
   );

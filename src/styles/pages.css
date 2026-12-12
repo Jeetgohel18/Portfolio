@@ -169,3 +169,4 @@
 .contact-links a .lucide:not(.arr svg) { --icon: 18px; }
 @media (max-width: 900px) { .env-addr { bottom: 22%; } .env-seal { top: calc(64px + 110px); } }
 @media (max-width: 400px) { .env-seal { width: 50px; height: 50px; } .env-stamp { width: 46px; height: 56px; } }
+.hp-field { position: absolute; left: -10000px; top: auto; width: 1px; height: 1px; overflow: hidden; }
